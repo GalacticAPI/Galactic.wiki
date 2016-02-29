@@ -13,6 +13,11 @@
 - Build the solution.
 - Repeat using the 'Debug' configuration.
 - Check that the version of the DLLs in the 'Release' and 'Debug' folders within the 'SharedLibraries' local repository match those of the solution. (This is where the DLLs are placed after they are built.)
-- Commit and push the changes in the Galactic API solution to the Github remote repository (typically 'origin'). The check-in comment should include: 'Updated version to #.#.0.#' where the version corresponds with the version of the API built along with any other comments relevant to the release.
-- Commit and push the changed DLLs in the Shared Libraries solution to the GitHub remote repository (typically 'origin'). The check-in comment should read: 'Updated DLLs to version #.#.0.# of the Galactic library.' Where the version corresponds with the version of the API built.
-- Add a tag to the local and remote repositories (both Galactic API and Shared Libraries) of the format 'v#.#.0.#' that corresponds with the version of the API built.
+- Commit and push the changes in the Galactic API solution to the Github remote repository (typically 'origin'). The commit comment should include: 'Updated version to #.#.0.#' where the version corresponds with the version of the API built along with any other comments relevant to the release.
+- Commit and push the changed DLLs in the Shared Libraries solution to the GitHub remote repository (typically 'origin'). The commit comment should read: 'Updated DLLs to version #.#.0.# of the Galactic library.' Where the version corresponds with the version of the API built.
+- Add a tag to the local and remote repositories (both Galactic API and Shared Libraries) with the format 'v#.#.0.#' that corresponds with the version of the API built.
+
+##Build the documentation solution##
+- Build the GalacticDocumentation solution. (It's a Sandcastle Help File Builder project. https://github.com/EWSoftware/SHFB)
+- Commit and push the changes to the GitHub remote repository. The commit comment should read: 'Updated documentation to version #.#.0.# of the Galactic library.' Where the version corresponds with the version of the API built.
+- Add a tag to the local and remote repositories with the format 'v#.#.0.#' that corresponds with the version of the API built.
