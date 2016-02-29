@@ -1,7 +1,18 @@
 # How to prepare and build a Nuget release
 
 ##Increment the version if necessary##
-If the release includes a new project within the solution, increment the minor version number in Versioning/AutoAssemblyVersion.tt. If the release includes large scale changes to the API architecture or changes that will break existing code using the API, increment the major version number. In either case, set the date of the version change to the UTC date that the code base was built and packaged. Propagate the change to all projects within the solution by selecting 'Build | Transform All T4 Templates' within Visual Studio.  
+- If the release includes a new project within the solution, increment the minor version number in Versioning/AutoAssemblyVersion.tt.
+- If the release includes large scale changes to the API architecture or changes that will break existing code using the API, increment the major version number.
+- In either case, set the date of the version change to the UTC date that the code base was built and packaged.
+- Propagate the change to all projects within the solution by selecting 'Build | Transform All T4 Templates' within Visual Studio.
+
 **Note:** *This step is not necessary for updates to existing projects.*
 
-##
+##Build the solution##
+- Set the solution to use the 'Release' configuration.
+- Build the solution.
+- Repeat using the 'Debug' configuration.
+- Check that the version of the DLLs in the 'Release' and 'Debug' folders within the 'SharedLibraries' local repository match those of the solution. (This is where the DLLs are placed after they are built.)
+- Check-in and push the changes in the Galactic API solution to the Github remote repository (typically 'origin'). The check-in comment should include: 'Updated version to #.#.0.#' where the version corresponds with the version of the API built along with any other comments relevant to the release.
+- Check-in and push the changed DLLs in the Shared Libraries solution to the GitHub remote repository (typically 'origin'). The check-in comment should read: 'Updated DLLs to version #.#.0.# of the Galactic library.' Where the version corresponds with the version of the API built.
+- Add a tag to the local and remote repositories (both Galactic API and Shared Libraries) of the format 'v#.#.0.#' that corresponds with the version of the API built.
