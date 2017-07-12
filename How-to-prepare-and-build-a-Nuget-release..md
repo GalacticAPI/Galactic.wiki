@@ -25,7 +25,7 @@
 ##Build and publish the Nuget packages##
 - Make sure you have the Nuget command-line client installed and placed somewhere in your path. https://dist.nuget.org/index.html  
 The Nuget Package Explorer is also helpful to check the built packages.  
-https://npe.codeplex.com/downloads/get/clickOnce/NuGetPackageExplorer.application
+https://github.com/NuGetPackageExplorer/NuGetPackageExplorer
 - From the 'Scripts' folder of the Galactic-NuGet repository, run `.\buildAllPackages.ps1 #.#.0.#` where the version number corresponds with the version of the API previously built.
 - (Optional) Use the Nuget Package Explorer to check a package, especially any that are new to this release.
 - Commit and push the changes to the GitHub remote repository. The commit comment should read: 'Updated packages to version #.#.0.# of Galactic library.' Where the version corresponds with the version of the API built.
