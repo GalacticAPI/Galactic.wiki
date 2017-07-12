@@ -1,6 +1,6 @@
 # How to prepare and build a Nuget release
 
-##Increment the version if necessary##
+## Increment the version if necessary ##
 - If the release includes a new project within the solution, increment the minor version number in Versioning/AutoAssemblyVersion.tt.
 - If the release includes large scale changes to the API architecture or changes that will break existing code using the API, increment the major version number.
 - In either case, set the date of the version change to the UTC date that the code base was built and packaged.
@@ -8,7 +8,7 @@
 
 **Note:** *This step is not necessary for updates to existing projects.*
 
-##Build the solution##
+## Build the solution ##
 - Set the solution to use the 'Release' configuration.
 - Build the solution.
 - Repeat using the 'Debug' configuration.
@@ -17,12 +17,12 @@
 - Commit and push the changed DLLs in the Shared Libraries solution to the GitHub remote repository (typically 'origin'). The commit comment should read: 'Updated DLLs to version #.#.0.# of the Galactic library.' Where the version corresponds with the version of the API built.
 - Add a tag to the local and remote repositories (both Galactic API and Shared Libraries) with the format 'v#.#.0.#' that corresponds with the version of the API built.
 
-##Build the documentation solution##
+## Build the documentation solution ##
 - Build the GalacticDocumentation solution. (It's a Sandcastle Help File Builder project. https://github.com/EWSoftware/SHFB)
 - Commit and push the changes to the GitHub remote repository. The commit comment should read: 'Updated documentation to version #.#.0.# of the Galactic library.' Where the version corresponds with the version of the API built.
 - Add a tag to the local and remote repositories with the format 'v#.#.0.#' that corresponds with the version of the API built.
 
-##Build and publish the Nuget packages##
+## Build and publish the Nuget packages ##
 - Make sure you have the Nuget command-line client installed and placed somewhere in your path. https://dist.nuget.org/index.html  
 The Nuget Package Explorer is also helpful to check the built packages.  
 https://github.com/NuGetPackageExplorer/NuGetPackageExplorer
@@ -34,8 +34,8 @@ https://github.com/NuGetPackageExplorer/NuGetPackageExplorer
 - From the 'Scripts' folder run `.\publishAllPackages.ps1` to publish the packages to Nuget.
 - After the packages are uploaded, query Nuget to see that the new versions are available. (Sometimes you need to wait for the Nuget cache to update to see the new packages. You can instantly see the packages by logging into Nuget and going to 'Manage my Packages'.)
 
-##Update the Galactic API website##
-###Post new documentation###
+## Update the Galactic API website ##
+### Post new documentation ###
 - Copy the contents of the GalacticDocumentation solution '\Help\' folder to the galactic.github.io solution '\documentation\'. Delete any existing files in the destination folder.
 - Zip up the contents of the SharedLibraries solution '\Release\Galactic' folder. Name the file 'Galactic-#.#.0.#.zip' with the corresponding version of the API built. Copy the ZIP file to the galactic.github.io solution '\downloads\' folder.
 - Update the download.html file with the name of the new ZIP file, and the latest version number of the API available.
